@@ -1,14 +1,13 @@
 #include <windows.h>
+#include <winsock.h>
 #include <cstdio>
 #include <initializer_list>
 #include <string>
 
 using TagFn = const char*(__cdecl*)();
-using HtonlFn = unsigned long(WINAPI*)(unsigned long);
 
-// Mirrors SFM's launcher.dll exports LauncherMain. The test loads the local
-// wsock32 proxy explicitly so it can validate forwarding without depending on
-// the platform-specific Winsock import-library aliases.
+// Mirrors SFM's launcher.dll: statically imports WSOCK32.dll, so the proxy is
+// loaded (and hooks LauncherMain) before LauncherMain is called.
 extern "C" int __cdecl LauncherMain(HINSTANCE, HINSTANCE, LPSTR, int) {
   wchar_t self[MAX_PATH]{};
   const HMODULE launcher_module = GetModuleHandleW(L"launcher.dll");
@@ -27,19 +26,8 @@ extern "C" int __cdecl LauncherMain(HINSTANCE, HINSTANCE, LPSTR, int) {
   }
   const std::wstring bin_dir = full.substr(0, slash + 1);
 
-  // Load the proxy beside launcher.dll, not the system copy.
-  const std::wstring wsock32_path = bin_dir + L"wsock32.dll";
-  const HMODULE wsock32 = LoadLibraryW(wsock32_path.c_str());
-  if (!wsock32) {
-    std::printf("FAIL: could not load local wsock32.dll (err=%lu)\n", GetLastError());
-    return 2;
-  }
-  const auto htonl_fn = reinterpret_cast<HtonlFn>(GetProcAddress(wsock32, "htonl"));
-  if (!htonl_fn) {
-    std::printf("FAIL: local wsock32.dll does not export htonl (err=%lu)\n", GetLastError());
-    return 2;
-  }
-  const unsigned long net = htonl_fn(0x12345678u);
+  // Statically imported: resolves to the proxy beside launcher.dll.
+  const unsigned long net = htonl(0x12345678u);
   if (net != 0x78563412u) {
     std::printf("FAIL: wsock32 htonl returned 0x%08lX\n", net);
     return 2;
