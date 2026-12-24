@@ -40,9 +40,8 @@ int __cdecl launcher_main_hook(HINSTANCE hInstance, HINSTANCE hPrevInstance,
   snl::log::info("==== sfm-native-loader v0.1.0 (x86) ====");
   snl::log::info("game_root=" + snl::fs_util::wide_to_utf8(g_game_root.wstring()));
   snl::log::info("bin_dir=" + snl::fs_util::wide_to_utf8(g_bin_dir.wstring()));
-  snl::log::info("wsock32 exports resolved=" + std::to_string(g_handover.exports_resolved) + "/" +
-                 std::to_string(g_handover.exports_total) +
-                 " sys_err=" + std::to_string(g_handover.system_load_error));
+  snl::log::info("wsock32 proxy: " + std::to_string(g_handover.exports_total) +
+                 " exports, resolved on first call");
 
   if (!cfg_res.ok) {
     snl::log::error("config error: " + cfg_res.error);

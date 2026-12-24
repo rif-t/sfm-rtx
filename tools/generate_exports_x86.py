@@ -92,6 +92,7 @@ def generate(exports, name='wsock32'):
         '.model flat\n'
         'option casemap:none\n'
         'EXTERN _nl_forward_table:DWORD\n'
+        'EXTERN _nl_resolve:PROC\n'
         '.code\n'
     )
     for i, entry in enumerate(exports):
@@ -105,6 +106,12 @@ def generate(exports, name='wsock32'):
         assembly += (
             f'PUBLIC _nl_forward_{i}\n'
             f'_nl_forward_{i} PROC\n'
+            f'  cmp DWORD PTR [_nl_forward_table + {4 * i}], 0\n'
+            f'  jne @F\n'
+            f'  push {i}\n'
+            f'  call _nl_resolve\n'
+            f'  add esp, 4\n'
+            f'@@:\n'
             f'  jmp DWORD PTR [_nl_forward_table + {4 * i}]\n'
             f'_nl_forward_{i} ENDP\n'
         )
