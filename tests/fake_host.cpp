@@ -14,6 +14,12 @@ int wmain(int, wchar_t**) {
   wchar_t launcher_path[MAX_PATH]{};
   swprintf_s(launcher_path, L"%s\\launcher.dll", bin);
 
+  // Late bare-name loads (d3d9.dll) must find game\\bin before System32.
+  if (!SetDllDirectoryW(bin)) {
+    std::printf("FAIL: SetDllDirectory err=%lu\n", GetLastError());
+    return 12;
+  }
+
   HMODULE launcher = LoadLibraryExW(launcher_path, nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
   if (!launcher) {
     std::printf("FAIL: LoadLibrary(launcher.dll) err=%lu\n", GetLastError());
