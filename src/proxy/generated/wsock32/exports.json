@@ -1,0 +1,452 @@
+[
+  {
+    "ordinal": 1,
+    "names": [
+      "accept"
+    ]
+  },
+  {
+    "ordinal": 2,
+    "names": [
+      "bind"
+    ]
+  },
+  {
+    "ordinal": 3,
+    "names": [
+      "closesocket"
+    ]
+  },
+  {
+    "ordinal": 4,
+    "names": [
+      "connect"
+    ]
+  },
+  {
+    "ordinal": 5,
+    "names": [
+      "getpeername"
+    ]
+  },
+  {
+    "ordinal": 6,
+    "names": [
+      "getsockname"
+    ]
+  },
+  {
+    "ordinal": 7,
+    "names": [
+      "getsockopt"
+    ]
+  },
+  {
+    "ordinal": 8,
+    "names": [
+      "htonl"
+    ]
+  },
+  {
+    "ordinal": 9,
+    "names": [
+      "htons"
+    ]
+  },
+  {
+    "ordinal": 10,
+    "names": [
+      "inet_addr"
+    ]
+  },
+  {
+    "ordinal": 11,
+    "names": [
+      "inet_ntoa"
+    ]
+  },
+  {
+    "ordinal": 12,
+    "names": [
+      "ioctlsocket"
+    ]
+  },
+  {
+    "ordinal": 13,
+    "names": [
+      "listen"
+    ]
+  },
+  {
+    "ordinal": 14,
+    "names": [
+      "ntohl"
+    ]
+  },
+  {
+    "ordinal": 15,
+    "names": [
+      "ntohs"
+    ]
+  },
+  {
+    "ordinal": 16,
+    "names": [
+      "recv"
+    ]
+  },
+  {
+    "ordinal": 17,
+    "names": [
+      "recvfrom"
+    ]
+  },
+  {
+    "ordinal": 18,
+    "names": [
+      "select"
+    ]
+  },
+  {
+    "ordinal": 19,
+    "names": [
+      "send"
+    ]
+  },
+  {
+    "ordinal": 20,
+    "names": [
+      "sendto"
+    ]
+  },
+  {
+    "ordinal": 21,
+    "names": [
+      "setsockopt"
+    ]
+  },
+  {
+    "ordinal": 22,
+    "names": [
+      "shutdown"
+    ]
+  },
+  {
+    "ordinal": 23,
+    "names": [
+      "socket"
+    ]
+  },
+  {
+    "ordinal": 24,
+    "names": [
+      "MigrateWinsockConfiguration"
+    ]
+  },
+  {
+    "ordinal": 51,
+    "names": [
+      "gethostbyaddr"
+    ]
+  },
+  {
+    "ordinal": 52,
+    "names": [
+      "gethostbyname"
+    ]
+  },
+  {
+    "ordinal": 53,
+    "names": [
+      "getprotobyname"
+    ]
+  },
+  {
+    "ordinal": 54,
+    "names": [
+      "getprotobynumber"
+    ]
+  },
+  {
+    "ordinal": 55,
+    "names": [
+      "getservbyname"
+    ]
+  },
+  {
+    "ordinal": 56,
+    "names": [
+      "getservbyport"
+    ]
+  },
+  {
+    "ordinal": 57,
+    "names": [
+      "gethostname"
+    ]
+  },
+  {
+    "ordinal": 101,
+    "names": [
+      "WSAAsyncSelect"
+    ]
+  },
+  {
+    "ordinal": 102,
+    "names": [
+      "WSAAsyncGetHostByAddr"
+    ]
+  },
+  {
+    "ordinal": 103,
+    "names": [
+      "WSAAsyncGetHostByName"
+    ]
+  },
+  {
+    "ordinal": 104,
+    "names": [
+      "WSAAsyncGetProtoByNumber"
+    ]
+  },
+  {
+    "ordinal": 105,
+    "names": [
+      "WSAAsyncGetProtoByName"
+    ]
+  },
+  {
+    "ordinal": 106,
+    "names": [
+      "WSAAsyncGetServByPort"
+    ]
+  },
+  {
+    "ordinal": 107,
+    "names": [
+      "WSAAsyncGetServByName"
+    ]
+  },
+  {
+    "ordinal": 108,
+    "names": [
+      "WSACancelAsyncRequest"
+    ]
+  },
+  {
+    "ordinal": 109,
+    "names": [
+      "WSASetBlockingHook"
+    ]
+  },
+  {
+    "ordinal": 110,
+    "names": [
+      "WSAUnhookBlockingHook"
+    ]
+  },
+  {
+    "ordinal": 111,
+    "names": [
+      "WSAGetLastError"
+    ]
+  },
+  {
+    "ordinal": 112,
+    "names": [
+      "WSASetLastError"
+    ]
+  },
+  {
+    "ordinal": 113,
+    "names": [
+      "WSACancelBlockingCall"
+    ]
+  },
+  {
+    "ordinal": 114,
+    "names": [
+      "WSAIsBlocking"
+    ]
+  },
+  {
+    "ordinal": 115,
+    "names": [
+      "WSAStartup"
+    ]
+  },
+  {
+    "ordinal": 116,
+    "names": [
+      "WSACleanup"
+    ]
+  },
+  {
+    "ordinal": 151,
+    "names": [
+      "__WSAFDIsSet"
+    ]
+  },
+  {
+    "ordinal": 500,
+    "names": [
+      "WEP"
+    ]
+  },
+  {
+    "ordinal": 1000,
+    "names": [
+      "WSApSetPostRoutine"
+    ]
+  },
+  {
+    "ordinal": 1100,
+    "names": [
+      "inet_network"
+    ]
+  },
+  {
+    "ordinal": 1101,
+    "names": [
+      "getnetbyname"
+    ]
+  },
+  {
+    "ordinal": 1102,
+    "names": [
+      "rcmd"
+    ]
+  },
+  {
+    "ordinal": 1103,
+    "names": [
+      "rexec"
+    ]
+  },
+  {
+    "ordinal": 1104,
+    "names": [
+      "rresvport"
+    ]
+  },
+  {
+    "ordinal": 1105,
+    "names": [
+      "sethostname"
+    ]
+  },
+  {
+    "ordinal": 1106,
+    "names": [
+      "dn_expand"
+    ]
+  },
+  {
+    "ordinal": 1107,
+    "names": [
+      "WSARecvEx"
+    ]
+  },
+  {
+    "ordinal": 1108,
+    "names": [
+      "s_perror"
+    ]
+  },
+  {
+    "ordinal": 1109,
+    "names": [
+      "GetAddressByNameA"
+    ]
+  },
+  {
+    "ordinal": 1110,
+    "names": [
+      "GetAddressByNameW"
+    ]
+  },
+  {
+    "ordinal": 1111,
+    "names": [
+      "EnumProtocolsA"
+    ]
+  },
+  {
+    "ordinal": 1112,
+    "names": [
+      "EnumProtocolsW"
+    ]
+  },
+  {
+    "ordinal": 1113,
+    "names": [
+      "GetTypeByNameA"
+    ]
+  },
+  {
+    "ordinal": 1114,
+    "names": [
+      "GetTypeByNameW"
+    ]
+  },
+  {
+    "ordinal": 1115,
+    "names": [
+      "GetNameByTypeA"
+    ]
+  },
+  {
+    "ordinal": 1116,
+    "names": [
+      "GetNameByTypeW"
+    ]
+  },
+  {
+    "ordinal": 1117,
+    "names": [
+      "SetServiceA"
+    ]
+  },
+  {
+    "ordinal": 1118,
+    "names": [
+      "SetServiceW"
+    ]
+  },
+  {
+    "ordinal": 1119,
+    "names": [
+      "GetServiceA"
+    ]
+  },
+  {
+    "ordinal": 1120,
+    "names": [
+      "GetServiceW"
+    ]
+  },
+  {
+    "ordinal": 1130,
+    "names": [
+      "NPLoadNameSpaces"
+    ]
+  },
+  {
+    "ordinal": 1140,
+    "names": [
+      "TransmitFile"
+    ]
+  },
+  {
+    "ordinal": 1141,
+    "names": [
+      "AcceptEx"
+    ]
+  },
+  {
+    "ordinal": 1142,
+    "names": [
+      "GetAcceptExSockaddrs"
+    ]
+  }
+]

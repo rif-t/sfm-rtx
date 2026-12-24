@@ -1,0 +1,3 @@
+LIBRARY sfm_native_loader
+EXPORTS
+  NativeLoaderLauncherRoute=_NativeLoaderLauncherRoute@4

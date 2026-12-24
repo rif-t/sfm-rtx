@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/cmake_install.cmake",
+		"C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

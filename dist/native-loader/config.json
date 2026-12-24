@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "rtx_enabled": true,
+  "backend": "d3d9-preload",
+  "active_package": "",
+  "runtime_dir": "",
+  "runtime_dll": "d3d9.dll",
+  "preload_system_vulkan": true,
+  "preload_dlls": [],
+  "dxvk_config": "",
+  "rtx_config": "",
+  "extra_env": {},
+  "extra_args": [],
+  "borderless_window": false,
+  "log_file": "native-loader/sfm-loader.log",
+  "allow_shaderapi_redirect": true
+}

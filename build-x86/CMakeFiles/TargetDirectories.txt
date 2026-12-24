@@ -1,0 +1,16 @@
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/snl_core.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/wsock32_proxy.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/sfm_native_loader.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/sfm_nlctl.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/test.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/edit_cache.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/CMakeFiles/rebuild_cache.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/test_core.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/fake_d3d9_stock.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/fake_d3d9_runtime.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/fake_shaderapi_runtime.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/fake_launcher.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/sfm_test_host.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/test.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/edit_cache.dir
+C:/Users/Admin/.gemini/antigravity/scratch/sfm-native-loader/build-x86/tests/CMakeFiles/rebuild_cache.dir
