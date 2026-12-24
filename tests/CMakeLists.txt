@@ -23,8 +23,9 @@ set_target_properties(fake_shaderapi_runtime PROPERTIES OUTPUT_NAME "shaderapidx
   ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/e2e_shaderapi")
 
 add_library(fake_launcher SHARED fake_launcher.cpp fake_launcher.def)
-target_link_libraries(fake_launcher PRIVATE snl_build_options wsock32)
-# IMPORTANT: link against the system ws2_32/wsock32 import lib — our proxy is dropped next to it at runtime.
+# Use the proxy's import library so fake_launcher imports wsock32.dll and exercises
+# the same forwarding path as SFM's launcher.dll.
+target_link_libraries(fake_launcher PRIVATE snl_build_options wsock32_proxy)
 set_target_properties(fake_launcher PROPERTIES OUTPUT_NAME "launcher" PREFIX ""
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/e2e_host")
 
