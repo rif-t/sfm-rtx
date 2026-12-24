@@ -3,305 +3,756 @@
 .model flat
 option casemap:none
 EXTERN _nl_forward_table:DWORD
+EXTERN _nl_resolve:PROC
 .code
 PUBLIC _nl_forward_0
 _nl_forward_0 PROC
+  cmp DWORD PTR [_nl_forward_table + 0], 0
+  jne @F
+  push 0
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 0]
 _nl_forward_0 ENDP
 PUBLIC _nl_forward_1
 _nl_forward_1 PROC
+  cmp DWORD PTR [_nl_forward_table + 4], 0
+  jne @F
+  push 1
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 4]
 _nl_forward_1 ENDP
 PUBLIC _nl_forward_2
 _nl_forward_2 PROC
+  cmp DWORD PTR [_nl_forward_table + 8], 0
+  jne @F
+  push 2
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 8]
 _nl_forward_2 ENDP
 PUBLIC _nl_forward_3
 _nl_forward_3 PROC
+  cmp DWORD PTR [_nl_forward_table + 12], 0
+  jne @F
+  push 3
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 12]
 _nl_forward_3 ENDP
 PUBLIC _nl_forward_4
 _nl_forward_4 PROC
+  cmp DWORD PTR [_nl_forward_table + 16], 0
+  jne @F
+  push 4
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 16]
 _nl_forward_4 ENDP
 PUBLIC _nl_forward_5
 _nl_forward_5 PROC
+  cmp DWORD PTR [_nl_forward_table + 20], 0
+  jne @F
+  push 5
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 20]
 _nl_forward_5 ENDP
 PUBLIC _nl_forward_6
 _nl_forward_6 PROC
+  cmp DWORD PTR [_nl_forward_table + 24], 0
+  jne @F
+  push 6
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 24]
 _nl_forward_6 ENDP
 PUBLIC _nl_forward_7
 _nl_forward_7 PROC
+  cmp DWORD PTR [_nl_forward_table + 28], 0
+  jne @F
+  push 7
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 28]
 _nl_forward_7 ENDP
 PUBLIC _nl_forward_8
 _nl_forward_8 PROC
+  cmp DWORD PTR [_nl_forward_table + 32], 0
+  jne @F
+  push 8
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 32]
 _nl_forward_8 ENDP
 PUBLIC _nl_forward_9
 _nl_forward_9 PROC
+  cmp DWORD PTR [_nl_forward_table + 36], 0
+  jne @F
+  push 9
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 36]
 _nl_forward_9 ENDP
 PUBLIC _nl_forward_10
 _nl_forward_10 PROC
+  cmp DWORD PTR [_nl_forward_table + 40], 0
+  jne @F
+  push 10
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 40]
 _nl_forward_10 ENDP
 PUBLIC _nl_forward_11
 _nl_forward_11 PROC
+  cmp DWORD PTR [_nl_forward_table + 44], 0
+  jne @F
+  push 11
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 44]
 _nl_forward_11 ENDP
 PUBLIC _nl_forward_12
 _nl_forward_12 PROC
+  cmp DWORD PTR [_nl_forward_table + 48], 0
+  jne @F
+  push 12
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 48]
 _nl_forward_12 ENDP
 PUBLIC _nl_forward_13
 _nl_forward_13 PROC
+  cmp DWORD PTR [_nl_forward_table + 52], 0
+  jne @F
+  push 13
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 52]
 _nl_forward_13 ENDP
 PUBLIC _nl_forward_14
 _nl_forward_14 PROC
+  cmp DWORD PTR [_nl_forward_table + 56], 0
+  jne @F
+  push 14
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 56]
 _nl_forward_14 ENDP
 PUBLIC _nl_forward_15
 _nl_forward_15 PROC
+  cmp DWORD PTR [_nl_forward_table + 60], 0
+  jne @F
+  push 15
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 60]
 _nl_forward_15 ENDP
 PUBLIC _nl_forward_16
 _nl_forward_16 PROC
+  cmp DWORD PTR [_nl_forward_table + 64], 0
+  jne @F
+  push 16
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 64]
 _nl_forward_16 ENDP
 PUBLIC _nl_forward_17
 _nl_forward_17 PROC
+  cmp DWORD PTR [_nl_forward_table + 68], 0
+  jne @F
+  push 17
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 68]
 _nl_forward_17 ENDP
 PUBLIC _nl_forward_18
 _nl_forward_18 PROC
+  cmp DWORD PTR [_nl_forward_table + 72], 0
+  jne @F
+  push 18
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 72]
 _nl_forward_18 ENDP
 PUBLIC _nl_forward_19
 _nl_forward_19 PROC
+  cmp DWORD PTR [_nl_forward_table + 76], 0
+  jne @F
+  push 19
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 76]
 _nl_forward_19 ENDP
 PUBLIC _nl_forward_20
 _nl_forward_20 PROC
+  cmp DWORD PTR [_nl_forward_table + 80], 0
+  jne @F
+  push 20
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 80]
 _nl_forward_20 ENDP
 PUBLIC _nl_forward_21
 _nl_forward_21 PROC
+  cmp DWORD PTR [_nl_forward_table + 84], 0
+  jne @F
+  push 21
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 84]
 _nl_forward_21 ENDP
 PUBLIC _nl_forward_22
 _nl_forward_22 PROC
+  cmp DWORD PTR [_nl_forward_table + 88], 0
+  jne @F
+  push 22
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 88]
 _nl_forward_22 ENDP
 PUBLIC _nl_forward_23
 _nl_forward_23 PROC
+  cmp DWORD PTR [_nl_forward_table + 92], 0
+  jne @F
+  push 23
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 92]
 _nl_forward_23 ENDP
 PUBLIC _nl_forward_24
 _nl_forward_24 PROC
+  cmp DWORD PTR [_nl_forward_table + 96], 0
+  jne @F
+  push 24
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 96]
 _nl_forward_24 ENDP
 PUBLIC _nl_forward_25
 _nl_forward_25 PROC
+  cmp DWORD PTR [_nl_forward_table + 100], 0
+  jne @F
+  push 25
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 100]
 _nl_forward_25 ENDP
 PUBLIC _nl_forward_26
 _nl_forward_26 PROC
+  cmp DWORD PTR [_nl_forward_table + 104], 0
+  jne @F
+  push 26
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 104]
 _nl_forward_26 ENDP
 PUBLIC _nl_forward_27
 _nl_forward_27 PROC
+  cmp DWORD PTR [_nl_forward_table + 108], 0
+  jne @F
+  push 27
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 108]
 _nl_forward_27 ENDP
 PUBLIC _nl_forward_28
 _nl_forward_28 PROC
+  cmp DWORD PTR [_nl_forward_table + 112], 0
+  jne @F
+  push 28
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 112]
 _nl_forward_28 ENDP
 PUBLIC _nl_forward_29
 _nl_forward_29 PROC
+  cmp DWORD PTR [_nl_forward_table + 116], 0
+  jne @F
+  push 29
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 116]
 _nl_forward_29 ENDP
 PUBLIC _nl_forward_30
 _nl_forward_30 PROC
+  cmp DWORD PTR [_nl_forward_table + 120], 0
+  jne @F
+  push 30
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 120]
 _nl_forward_30 ENDP
 PUBLIC _nl_forward_31
 _nl_forward_31 PROC
+  cmp DWORD PTR [_nl_forward_table + 124], 0
+  jne @F
+  push 31
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 124]
 _nl_forward_31 ENDP
 PUBLIC _nl_forward_32
 _nl_forward_32 PROC
+  cmp DWORD PTR [_nl_forward_table + 128], 0
+  jne @F
+  push 32
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 128]
 _nl_forward_32 ENDP
 PUBLIC _nl_forward_33
 _nl_forward_33 PROC
+  cmp DWORD PTR [_nl_forward_table + 132], 0
+  jne @F
+  push 33
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 132]
 _nl_forward_33 ENDP
 PUBLIC _nl_forward_34
 _nl_forward_34 PROC
+  cmp DWORD PTR [_nl_forward_table + 136], 0
+  jne @F
+  push 34
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 136]
 _nl_forward_34 ENDP
 PUBLIC _nl_forward_35
 _nl_forward_35 PROC
+  cmp DWORD PTR [_nl_forward_table + 140], 0
+  jne @F
+  push 35
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 140]
 _nl_forward_35 ENDP
 PUBLIC _nl_forward_36
 _nl_forward_36 PROC
+  cmp DWORD PTR [_nl_forward_table + 144], 0
+  jne @F
+  push 36
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 144]
 _nl_forward_36 ENDP
 PUBLIC _nl_forward_37
 _nl_forward_37 PROC
+  cmp DWORD PTR [_nl_forward_table + 148], 0
+  jne @F
+  push 37
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 148]
 _nl_forward_37 ENDP
 PUBLIC _nl_forward_38
 _nl_forward_38 PROC
+  cmp DWORD PTR [_nl_forward_table + 152], 0
+  jne @F
+  push 38
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 152]
 _nl_forward_38 ENDP
 PUBLIC _nl_forward_39
 _nl_forward_39 PROC
+  cmp DWORD PTR [_nl_forward_table + 156], 0
+  jne @F
+  push 39
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 156]
 _nl_forward_39 ENDP
 PUBLIC _nl_forward_40
 _nl_forward_40 PROC
+  cmp DWORD PTR [_nl_forward_table + 160], 0
+  jne @F
+  push 40
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 160]
 _nl_forward_40 ENDP
 PUBLIC _nl_forward_41
 _nl_forward_41 PROC
+  cmp DWORD PTR [_nl_forward_table + 164], 0
+  jne @F
+  push 41
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 164]
 _nl_forward_41 ENDP
 PUBLIC _nl_forward_42
 _nl_forward_42 PROC
+  cmp DWORD PTR [_nl_forward_table + 168], 0
+  jne @F
+  push 42
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 168]
 _nl_forward_42 ENDP
 PUBLIC _nl_forward_43
 _nl_forward_43 PROC
+  cmp DWORD PTR [_nl_forward_table + 172], 0
+  jne @F
+  push 43
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 172]
 _nl_forward_43 ENDP
 PUBLIC _nl_forward_44
 _nl_forward_44 PROC
+  cmp DWORD PTR [_nl_forward_table + 176], 0
+  jne @F
+  push 44
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 176]
 _nl_forward_44 ENDP
 PUBLIC _nl_forward_45
 _nl_forward_45 PROC
+  cmp DWORD PTR [_nl_forward_table + 180], 0
+  jne @F
+  push 45
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 180]
 _nl_forward_45 ENDP
 PUBLIC _nl_forward_46
 _nl_forward_46 PROC
+  cmp DWORD PTR [_nl_forward_table + 184], 0
+  jne @F
+  push 46
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 184]
 _nl_forward_46 ENDP
 PUBLIC _nl_forward_47
 _nl_forward_47 PROC
+  cmp DWORD PTR [_nl_forward_table + 188], 0
+  jne @F
+  push 47
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 188]
 _nl_forward_47 ENDP
 PUBLIC _nl_forward_48
 _nl_forward_48 PROC
+  cmp DWORD PTR [_nl_forward_table + 192], 0
+  jne @F
+  push 48
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 192]
 _nl_forward_48 ENDP
 PUBLIC _nl_forward_49
 _nl_forward_49 PROC
+  cmp DWORD PTR [_nl_forward_table + 196], 0
+  jne @F
+  push 49
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 196]
 _nl_forward_49 ENDP
 PUBLIC _nl_forward_50
 _nl_forward_50 PROC
+  cmp DWORD PTR [_nl_forward_table + 200], 0
+  jne @F
+  push 50
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 200]
 _nl_forward_50 ENDP
 PUBLIC _nl_forward_51
 _nl_forward_51 PROC
+  cmp DWORD PTR [_nl_forward_table + 204], 0
+  jne @F
+  push 51
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 204]
 _nl_forward_51 ENDP
 PUBLIC _nl_forward_52
 _nl_forward_52 PROC
+  cmp DWORD PTR [_nl_forward_table + 208], 0
+  jne @F
+  push 52
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 208]
 _nl_forward_52 ENDP
 PUBLIC _nl_forward_53
 _nl_forward_53 PROC
+  cmp DWORD PTR [_nl_forward_table + 212], 0
+  jne @F
+  push 53
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 212]
 _nl_forward_53 ENDP
 PUBLIC _nl_forward_54
 _nl_forward_54 PROC
+  cmp DWORD PTR [_nl_forward_table + 216], 0
+  jne @F
+  push 54
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 216]
 _nl_forward_54 ENDP
 PUBLIC _nl_forward_55
 _nl_forward_55 PROC
+  cmp DWORD PTR [_nl_forward_table + 220], 0
+  jne @F
+  push 55
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 220]
 _nl_forward_55 ENDP
 PUBLIC _nl_forward_56
 _nl_forward_56 PROC
+  cmp DWORD PTR [_nl_forward_table + 224], 0
+  jne @F
+  push 56
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 224]
 _nl_forward_56 ENDP
 PUBLIC _nl_forward_57
 _nl_forward_57 PROC
+  cmp DWORD PTR [_nl_forward_table + 228], 0
+  jne @F
+  push 57
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 228]
 _nl_forward_57 ENDP
 PUBLIC _nl_forward_58
 _nl_forward_58 PROC
+  cmp DWORD PTR [_nl_forward_table + 232], 0
+  jne @F
+  push 58
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 232]
 _nl_forward_58 ENDP
 PUBLIC _nl_forward_59
 _nl_forward_59 PROC
+  cmp DWORD PTR [_nl_forward_table + 236], 0
+  jne @F
+  push 59
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 236]
 _nl_forward_59 ENDP
 PUBLIC _nl_forward_60
 _nl_forward_60 PROC
+  cmp DWORD PTR [_nl_forward_table + 240], 0
+  jne @F
+  push 60
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 240]
 _nl_forward_60 ENDP
 PUBLIC _nl_forward_61
 _nl_forward_61 PROC
+  cmp DWORD PTR [_nl_forward_table + 244], 0
+  jne @F
+  push 61
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 244]
 _nl_forward_61 ENDP
 PUBLIC _nl_forward_62
 _nl_forward_62 PROC
+  cmp DWORD PTR [_nl_forward_table + 248], 0
+  jne @F
+  push 62
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 248]
 _nl_forward_62 ENDP
 PUBLIC _nl_forward_63
 _nl_forward_63 PROC
+  cmp DWORD PTR [_nl_forward_table + 252], 0
+  jne @F
+  push 63
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 252]
 _nl_forward_63 ENDP
 PUBLIC _nl_forward_64
 _nl_forward_64 PROC
+  cmp DWORD PTR [_nl_forward_table + 256], 0
+  jne @F
+  push 64
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 256]
 _nl_forward_64 ENDP
 PUBLIC _nl_forward_65
 _nl_forward_65 PROC
+  cmp DWORD PTR [_nl_forward_table + 260], 0
+  jne @F
+  push 65
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 260]
 _nl_forward_65 ENDP
 PUBLIC _nl_forward_66
 _nl_forward_66 PROC
+  cmp DWORD PTR [_nl_forward_table + 264], 0
+  jne @F
+  push 66
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 264]
 _nl_forward_66 ENDP
 PUBLIC _nl_forward_67
 _nl_forward_67 PROC
+  cmp DWORD PTR [_nl_forward_table + 268], 0
+  jne @F
+  push 67
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 268]
 _nl_forward_67 ENDP
 PUBLIC _nl_forward_68
 _nl_forward_68 PROC
+  cmp DWORD PTR [_nl_forward_table + 272], 0
+  jne @F
+  push 68
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 272]
 _nl_forward_68 ENDP
 PUBLIC _nl_forward_69
 _nl_forward_69 PROC
+  cmp DWORD PTR [_nl_forward_table + 276], 0
+  jne @F
+  push 69
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 276]
 _nl_forward_69 ENDP
 PUBLIC _nl_forward_70
 _nl_forward_70 PROC
+  cmp DWORD PTR [_nl_forward_table + 280], 0
+  jne @F
+  push 70
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 280]
 _nl_forward_70 ENDP
 PUBLIC _nl_forward_71
 _nl_forward_71 PROC
+  cmp DWORD PTR [_nl_forward_table + 284], 0
+  jne @F
+  push 71
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 284]
 _nl_forward_71 ENDP
 PUBLIC _nl_forward_72
 _nl_forward_72 PROC
+  cmp DWORD PTR [_nl_forward_table + 288], 0
+  jne @F
+  push 72
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 288]
 _nl_forward_72 ENDP
 PUBLIC _nl_forward_73
 _nl_forward_73 PROC
+  cmp DWORD PTR [_nl_forward_table + 292], 0
+  jne @F
+  push 73
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 292]
 _nl_forward_73 ENDP
 PUBLIC _nl_forward_74
 _nl_forward_74 PROC
+  cmp DWORD PTR [_nl_forward_table + 296], 0
+  jne @F
+  push 74
+  call _nl_resolve
+  add esp, 4
+@@:
   jmp DWORD PTR [_nl_forward_table + 296]
 _nl_forward_74 ENDP
 END

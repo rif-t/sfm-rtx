@@ -8,9 +8,7 @@
 struct NativeLoaderHandover {
   DWORD size;                 // sizeof(NativeLoaderHandover) as the forwarder was built
   const wchar_t* forwarder;   // full path: <sfm>\game\bin\wsock32.dll
-  DWORD exports_resolved;     // exports resolved from SysWOW64\wsock32.dll
   DWORD exports_total;        // total exports forwarded
-  DWORD system_load_error;    // GetLastError() loading SysWOW64\wsock32.dll, 0 on success
 };
 
 // Returns TRUE when sfm_native_loader.dll accepted responsibility for the process

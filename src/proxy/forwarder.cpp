@@ -21,12 +21,7 @@ constexpr DWORD kCapacity = 32768;
 wchar_t g_self[kCapacity]{};
 wchar_t g_path[kCapacity]{};
 wchar_t g_exe[kCapacity]{};
-DWORD g_resolved{};
-DWORD g_system_error{};
-HMODULE g_system_module{};
 HMODULE g_loader_module{};
-
-INT_PTR WINAPI missing_export() noexcept { return 0; }
 
 std::size_t wlen(const wchar_t* s) noexcept {
   std::size_t n = 0;
@@ -51,48 +46,43 @@ bool ends_with_ci(const wchar_t* path, const wchar_t* suffix) noexcept {
   return CompareStringOrdinal(tail, -1, suffix, -1, TRUE) == CSTR_EQUAL;
 }
 
+// Loads SysWOW64\wsock32.dll and fills the table. Never called from DllMain.
 bool resolve_system_exports() noexcept {
-  for (std::size_t i = 0; i < snl::proxy::kExportCount; ++i) {
-    nl_forward_table[i] = reinterpret_cast<FARPROC>(&missing_export);
-  }
-  const UINT sys_len = GetSystemWow64DirectoryW(g_path, kCapacity);
+  wchar_t path[MAX_PATH]{};
+  const UINT sys_len = GetSystemWow64DirectoryW(path, MAX_PATH);
   UINT base_len = sys_len;
-  if (base_len == 0 || base_len >= kCapacity) {
-    base_len = GetSystemDirectoryW(g_path, kCapacity);
+  if (base_len == 0 || base_len >= MAX_PATH) {
+    base_len = GetSystemDirectoryW(path, MAX_PATH);
   }
-  if (base_len == 0 || base_len >= kCapacity) {
-    g_system_error = GetLastError();
+  if (base_len == 0 || base_len >= MAX_PATH) {
     return false;
   }
-  if (g_path[base_len - 1] != L'\\' && g_path[base_len - 1] != L'/') {
-    if (base_len + 1 >= kCapacity) return false;
-    g_path[base_len++] = L'\\';
-    g_path[base_len] = L'\0';
+  if (path[base_len - 1] != L'\\' && path[base_len - 1] != L'/') {
+    if (base_len + 1 >= MAX_PATH) return false;
+    path[base_len++] = L'\\';
+    path[base_len] = L'\0';
   }
-  if (!join_path(g_path, g_path, base_len, snl::proxy::kSystemName)) {
-    g_system_error = ERROR_BUFFER_OVERFLOW;
+  if (base_len + wlen(snl::proxy::kSystemName) >= MAX_PATH ||
+      !join_path(path, path, base_len, snl::proxy::kSystemName)) {
     return false;
   }
-  g_system_module = LoadLibraryW(g_path);
-  if (!g_system_module) {
-    g_system_error = GetLastError();
+  const HMODULE system_module = LoadLibraryW(path);
+  if (!system_module) {
     return false;
   }
-  g_system_error = 0;
   for (std::size_t i = 0; i < snl::proxy::kExportCount; ++i) {
     const auto& spec = snl::proxy::kExports[i];
     FARPROC proc = nullptr;
     if (spec.name) {
-      proc = GetProcAddress(g_system_module, spec.name);
+      proc = GetProcAddress(system_module, spec.name);
     } else {
-      proc = GetProcAddress(g_system_module, MAKEINTRESOURCEA(spec.ordinal));
+      proc = GetProcAddress(system_module, MAKEINTRESOURCEA(spec.ordinal));
     }
     if (proc) {
       nl_forward_table[i] = proc;
-      ++g_resolved;
     }
   }
-  return g_resolved > 0;
+  return true;
 }
 
 bool is_sfm_host() noexcept {
@@ -128,9 +118,7 @@ void handover_to_loader(HMODULE self) noexcept {
   NativeLoaderHandover handover{};
   handover.size = sizeof(handover);
   handover.forwarder = g_self;
-  handover.exports_resolved = g_resolved;
   handover.exports_total = static_cast<DWORD>(snl::proxy::kExportCount);
-  handover.system_load_error = g_system_error;
 
   if (route(&handover)) {
     g_loader_module = loader;
@@ -140,11 +128,23 @@ void handover_to_loader(HMODULE self) noexcept {
 }
 }  // namespace
 
+// Called by a thunk whose table slot is still empty, i.e. on the first Winsock
+// call, which happens outside the loader lock.
+extern "C" void __cdecl nl_resolve(unsigned index) {
+  const DWORD last_error = GetLastError();  // WSAGetLastError must see it unchanged
+  if (!resolve_system_exports() || !nl_forward_table[index]) {
+    // A stub cannot return: these exports are stdcall with differing argument
+    // sizes, so a generic "return 0" would corrupt the caller's stack.
+    OutputDebugStringW(L"sfm-native-loader: cannot resolve SysWOW64\\wsock32.dll export\n");
+    RaiseFailFastException(nullptr, nullptr, 0);
+  }
+  SetLastError(last_error);
+}
+
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) noexcept {
   (void)reserved;
   if (reason == DLL_PROCESS_ATTACH) {
     DisableThreadLibraryCalls(instance);
-    resolve_system_exports();
     handover_to_loader(instance);
   }
   return TRUE;
