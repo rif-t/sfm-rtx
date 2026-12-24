@@ -53,8 +53,12 @@ target_link_libraries(wsock32_proxy PRIVATE snl_build_options)
 target_link_options(wsock32_proxy PRIVATE /SAFESEH:NO)
 set_target_properties(wsock32_proxy PROPERTIES
   OUTPUT_NAME "wsock32"
+  ARCHIVE_OUTPUT_NAME "wsock32_proxy"  # must not shadow the SDK's wsock32.lib
   PREFIX ""
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/dist/game/bin")
+
+# Older builds left the proxy's import library here, where link.exe finds it first.
+file(REMOVE "${CMAKE_BINARY_DIR}/wsock32.lib")
 
 # Main 32-bit native loader DLL (placed beside wsock32.dll in SourceFilmmaker\game\bin\sfm_native_loader.dll)
 add_library(sfm_native_loader SHARED
